@@ -1,0 +1,48 @@
+{
+  "name": "baramasa",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:db": "node --env-file=.env.local tests/db/race.mjs",
+    "e2e": "playwright test",
+    "contrast": "node scripts/contrast.mjs",
+    "size": "node scripts/size.mjs",
+    "db:migrate": "node --env-file=.env.local scripts/migrate.mjs",
+    "images": "node scripts/images.mjs",
+    "check": "npm run contrast && npm run typecheck && npm run lint && npm test && npm run build && npm run size"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@simplewebauthn/browser": "^14.2.0",
+    "@simplewebauthn/server": "^14.2.1",
+    "next": "^16.3.5",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.3.5",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
