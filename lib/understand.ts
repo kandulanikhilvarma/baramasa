@@ -24,17 +24,17 @@ const MODES: [Mode, RegExp][] = [
   ["sattvic", /\b(sattvi[ck]|satvi[ck]|(no|without|bina)\s+(onions?|garlic|pya+[jz]|lahsun|ulli|vellulli)(\s*(,|or|and|nor|aur|\/|&)?\s*(no\s+)?(onions?|garlic|pya+[jz]|lahsun|vellulli))?|ulli\w*\s+(vellulli\s+)?lekunda)\b|సాత్విక|ఉల్లి\S*\s*(వెల్లుల్లి\s*)?లేకుండా|सात्विक|बिना\s+प्याज़?(\s*(और|या|,)?\s*लहसुन)?/i],
   ["jain", /\bjain\b|జైన|जैन/i],
   ["vrat", /\b(vrat|vratam|fast(?!\s+(delivery|shipping))|fasting|ekadas[hi]+|upva+s|upavasam|navratri|farali)\b|ఉపవాస\S*|ఏకాదశి|వ్రత\S*|व्रत|उपवास|एकादशी/i],
-  ["vegan", /\b(vegan|dairy[- ]free|(no|without)\s+(dairy|milk|ghee))\b|పాలు లేకుండా|बिना दूध/i],
+  ["vegan", /\b(vegan|dairy[- ]free|(no|without|bina)\s+(dairy|milk|ghee|doodh|dudh))\b|పాలు లేకుండా|बिना दूध/i],
 ];
 const KINDS: [Kind, RegExp][] = [
   ["pickle", /\b(pickles?|acha+r|pachadi|uragaya|oorugai)\b|పచ్చడి|ఊరగాయ|अचार/i],
   ["sweet", /\b(sweets?|mithai|meetha|dessert|teepi)\b|తీపి|మిఠాయి|मिठाई|मीठा/i],
   ["snack", /\b(snacks?|namkeen|savou?ry|crunchy|chirutindi)\b|చిరుతిండి|नमकीन/i],
-  ["drink", /\b(drinks?|tea|chai|beverage)\b|టీ|चाय/i],
+  ["drink", /\b(drinks?|tea|chai|beverages?|peene|peena)\b|టీ|चाय|पीने/i],
 ];
 const ALLERGENS: [string, RegExp][] = [
   ["Peanut", /peanuts?|groundnuts?|moongphali|palli|వేరుశనగ|मूँ?ं?गफली/i],
-  ["Milk", /milk|dairy|lactose|ghee|పాలు|दूध/i],
+  ["Milk", /milk|dairy|lactose|ghee|\bdoodh|\bdudh|పాలు|दूध/i],
   ["Sesame", /sesame|\btil\b|నువ్వు\S*|तिल/i],
   ["Mustard", /mustard|\brai\b|ఆవాలు|राई/i],
   ["Wheat", /wheat|gluten|గోధుమ|गेहूँ/i],
@@ -43,7 +43,9 @@ const ALLERGENS: [string, RegExp][] = [
   ["Pistachio", /pistachios?|pista/i],
 ];
 const NUTS = ["Peanut", "Almond", "Cashew", "Pistachio"];
-const AVOID = /(?:allerg(?:y|ic)\s+to|\bno|\bwithout|\bfree of|\bavoid)\s+([\p{L}\s,]+?)(?=$|[.!?;]|\bunder\b|\bto\b|\bfor\b|\bbelow\b|\d)/giu;
+const AVOID = /(?:allerg(?:y|ic)\s+to|\bno|\bwithout|\bbina|बिना|\bfree of|\bavoids?|\bhates?|\bdislikes?|\b(?:can(?:no|['’]?)t|can not|do(?:es)?(?:n['’]?t| not))\s+(?:have|eat|drink|take|like|want))\s+([\p{L}\p{M}\s,]+?)(?=$|[.!?;]|\bbut\b|\band\s+(?:wants?|needs?|loves?|likes?)\b|\bunder\b|\bto\b|\bfor\b|\bbelow\b|\d)/giu;
+/** The same, said after the food: "sesame allergy", "doodh nahi", "నువ్వులు లేకుండా". */
+const AVOID_AFTER = String.raw`[\s-]*(?:se\s+allerg\w*|allerg\w*|intoleran\w*|free\b(?!\s+(?:delivery|shipping))|nahin?\b|lekunda\b|vaddu\b|లేకుండా|వద్దు|नहीं|से\s+एलर्जी)`;
 const LESS_HEAT = /\b((less|not|low|no)\s+(too\s+)?(spicy|spice|heat|hot|chilli)|mild|kam\s+(teekha|tikha|mirch)|karam\s+(thakkuva|takkuva|vaddu))\b|కారం\s*(తక్కువ|వద్దు)|कम\s*(तीखा|मिर्च)/i;
 const MORE_HEAT = /\b(spicy|very hot|teekha|tikha|karam(ga)?)\b|కారం\S*|तीखा/i;
 const GIFT = /\b(gifts?|gifting|send|bhej\w*|pampin\w*|pampu|for\s+(my\s+)?(mom|mum|mother|dad|father|parents|wife|husband|sister|brother|friend|boss|team|clients?|nani|dadi|amma|nanna)|(mummy|papa|maa|didi|bhai|nani|dadi)\s+ke\s+liye|(amma|nanna|akka)\s*(ki|kosam))\b|కోసం|పంపిం\S*|పంపాలి|के लिए|भेज\S*/i;
@@ -93,6 +95,7 @@ export function understand(input: string, today: string): Wish {
     wish.avoid.push(...hits);
     return hits.length ? " " : whole;
   });
+  for (const [name, re] of ALLERGENS) if (take(new RegExp(`(?:${re.source})${AVOID_AFTER}`, "i"))) wish.avoid.push(name);
   wish.avoid = [...new Set(wish.avoid)];
 
   if (take(LESS_HEAT)) wish.maxHeat = 2;

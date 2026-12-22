@@ -37,9 +37,10 @@ export async function refine(text: string, wish: Wish): Promise<Wish> {
     });
     if (!res.ok) throw new Error(`model answered ${res.status}`);
     const r = reading.parse(JSON.parse((await res.json()).choices[0].message.content));
+    const understood = r.terms.length + r.modes.length + r.avoid.length > 0 || r.kind || r.max != null || r.maxHeat != null;
     return {
       ...wish,
-      terms: r.terms.length ? r.terms : wish.terms,
+      terms: understood ? r.terms : wish.terms,
       modes: [...new Set([...wish.modes, ...r.modes])],
       avoid: [...new Set([...wish.avoid, ...r.avoid])],
       kind: wish.kind ?? r.kind ?? undefined,

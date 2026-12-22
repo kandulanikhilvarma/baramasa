@@ -17,7 +17,7 @@ const TOPICS: [("store" | "inside" | "use" | "when"), RegExp][] = [
   ["use", /\b(how (do|to|should|can)\s*(i|we)?\s*(eat|use|cook|serve)|recipes?|goes with)\b|ఎలా తిన\S*|कैसे खा\S*/i],
   ["when", /\b(when|next batch|reach|arrive)\b|ఎప్పుడు|कब/i],
 ];
-const PERSON = /\b(person|human|someone|talk to|call me|insaan|manishi)\b|మనిషి\S*|इंसान/i;
+const PERSON = /\b(human|insaan|manishi|call me|(talk|speak|chat)\s+(to|with)|(a\s+)?real person|(need|want|get|ask)\s+(me\s+)?(for\s+)?a\s+person)\b|^\W*person\W*$|మనిషి\S*|इंसान/i;
 const HELLO = /^\s*(hi+|hello|hey|namaste|namaskaram|vanakkam|నమస్తే|నమస్కారం|नमस्ते)[\s!.]*$/i;
 const THANKS = /^\s*(thanks?|thank you|dhanyavad\w*|shukriya|ok(ay)?|ధన్యవాదాలు|धन्यवाद|शुक्रिया)[\s!.]*$/i;
 

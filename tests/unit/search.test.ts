@@ -45,6 +45,15 @@ describe("whole sentences", () => {
     expect(hits.every((p) => p.kind === "sweet")).toBe(true);
     expect(understand("no nuts please", day).avoid).toEqual(["Peanut", "Almond", "Cashew", "Pistachio"]);
   });
+  it("hears a food to leave out however it is said", () => {
+    for (const q of ["kuch garam peene ko chahiye bina doodh ke", "बिना दूध की मिठाई", "sweets, no milk"]) expect(understand(q, day).modes, q).toContain("vegan");
+    for (const q of ["cannot have dairy and wants a hot beverage", "she can't eat milk", "can’t have milk", "lactose intolerant", "doodh nahi", "doodh se allergy hai", "పాలు వద్దు"]) expect(understand(q, day).avoid, q).toContain("Milk");
+    for (const q of ["my nani is fasting and hates sesame", "sesame allergy", "sesame-free sweets", "बिना तिल", "నువ్వులు లేకుండా"]) expect(understand(q, day).avoid, q).toContain("Sesame");
+    expect(understand("cannot have dairy and wants a hot beverage", day).kind).toBe("drink");
+    expect(understand("doodh peda", day).avoid).toEqual([]);
+    expect(understand("kaju free delivery", day).avoid).toEqual([]);
+    expect(find("kuch garam peene ko chahiye bina doodh ke", day).hits.every((p) => !p.allergens.some((a) => a.startsWith("Milk")))).toBe(true);
+  });
   it("knows a fast from the word fast, and from Ekadashi", () => {
     expect(find("something for ekadashi", day).hits.every((p) => p.modes.includes("vrat"))).toBe(true);
     expect(understand("ఉపవాసం", day).modes).toEqual(["vrat"]);
