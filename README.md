@@ -4,7 +4,7 @@
 
 **Food from small Indian kitchens, in its month.** Mango pickle in May. Date-palm jaggery only when mornings are cold. You book a jar before it is cooked, and see the day it reaches your pincode.
 
-**[Open the site](https://baramasa.vercel.app)** &nbsp; [Architecture](docs/architecture.md) &nbsp; [Switching on AI, payments and WhatsApp](docs/keys.md)
+**[Open the site](https://baramasa-food.vercel.app)** &nbsp; [Architecture](docs/architecture.md) &nbsp; [Switching on AI, payments and WhatsApp](docs/keys.md)
 
 > A working preview. The shop runs from search to delivery on a real database. The kitchens are samples, payment is a test, and nothing is shipped. The site says so on every page.
 
@@ -90,7 +90,7 @@ docs/         architecture, keys
 
 - Telugu and Hindi need a native reader. Long food stories are in English only.
 - Delivery days come from a zone rule, not a courier.
-- Real sales need food licences and a registered business. See [the licences page](https://baramasa.vercel.app/licences).
+- Real sales need food licences and a registered business. See [the licences page](https://baramasa-food.vercel.app/licences).
 
 ## Credits
 

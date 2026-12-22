@@ -78,7 +78,7 @@ export default async function Shop({ params, searchParams }: Props) {
       <p className="mt-8 mb-6 text-soft" role="status">{hits.length === 1 ? t.shop.one : fill(t.shop.found, { n: hits.length })}. {t.shop.order}</p>
       {hits.length ? (
         <div className="grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-5">
-          {hits.map((p) => <Tile key={p.slug} p={p} lang={lang} today={today} stock={stock} />)}
+          {hits.map((p, i) => <Tile key={p.slug} p={p} lang={lang} today={today} stock={stock} eager={i < 2} />)}
         </div>
       ) : (
         <div className="max-w-xl">

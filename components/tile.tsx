@@ -19,13 +19,13 @@ export function batchState(p: Product, lang: Lang, today: Day, stock: Record<str
   return { s, b, when, note: s === "few" ? fill(t.few, { n: left }) : fill(t.left, { n: left, all: b.jars }) };
 }
 
-export function Tile({ p, lang, today, stock, big = false }: { p: Product; lang: Lang; today: Day; stock: Record<string, Stock>; big?: boolean }) {
+export function Tile({ p, lang, today, stock, big = false, eager = false }: { p: Product; lang: Lang; today: Day; stock: Record<string, Stock>; big?: boolean; eager?: boolean }) {
   const t = words[lang], state = batchState(p, lang, today, stock), drop = priceDrop(p, today);
   return (
     <article className={big ? "md:col-span-2 md:row-span-2" : ""}>
       <Link href={href(lang, `/p/${p.slug}`)} className={`group h-full ${big ? "flex flex-col" : "block"}`}>
         <div className={`tile ${big ? "grid flex-1 content-end" : ""}`} style={{ background: tint(p.slug) }}>
-          <Jar slug={p.slug} sizes={big ? "(max-width: 48rem) 92vw, 620px" : "(max-width: 48rem) 46vw, 300px"} className={`mx-auto h-auto ${big ? "w-[94%]" : "w-full"}`} />
+          <Jar slug={p.slug} eager={eager} sizes={big ? "(max-width: 48rem) 92vw, 620px" : "(max-width: 48rem) 46vw, 300px"} className={`mx-auto h-auto ${big ? "w-[94%]" : "w-full"}`} />
         </div>
         <div className="pt-3">
           <h3 className={`decoration-2 underline-offset-4 group-hover:underline ${big ? "md:text-[2.2rem]" : ""}`}>{p.name[lang]}</h3>
