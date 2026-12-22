@@ -45,7 +45,7 @@ export default async function OrderPage({ params }: { params: Promise<{ lang: La
             {paid && (
               <ol className="mt-6 grid grid-cols-5" aria-label="Progress">
                 {stages.map((s, i) => (
-                  <li key={s} aria-current={i === at ? "step" : undefined} className="relative pt-7 text-[0.92rem] leading-tight">
+                  <li key={s} aria-current={i === at ? "step" : undefined} className="relative pt-7 pr-2 text-[0.92rem] leading-tight">
                     <span className={`absolute top-2 left-0 h-1.5 w-full ${i <= at ? "bg-leaf" : "bg-ash"}`} aria-hidden="true" /><span className={`absolute top-0 left-0 h-5.5 w-5.5 rounded-full ${i <= at ? "bg-leaf" : "bg-line"}`} aria-hidden="true" />
                     <span className={i === at ? "font-bold" : i < at ? "" : "text-soft"}>{label[s]}</span>
                   </li>
