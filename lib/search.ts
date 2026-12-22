@@ -42,9 +42,12 @@ export function rank(wish: Wish, today: Day): Found {
   const terms = wish.terms.map(fold).filter((t) => t.length > 1);
   const season = (p: Product) => (p.months.length < 12 && p.months.includes(month) ? 2 : p.months.includes(month) ? 1 : 0);
 
+  /** "Beverage" and "peene" mean a drink too, so the kind counts even when its own word was not used. */
+  const unsaid = wish.kind && !terms.some((t) => match(t, fold(wish.kind!))) ? wish.kind : undefined;
+
   if (terms.length) {
     const scored = allowed.map(({ p, bag }) => {
-      let score = 0;
+      let score = p.kind === unsaid ? 4 : 0;
       for (const t of terms) {
         let best = 0;
         for (const [token, weight] of bag) best = Math.max(best, match(t, token) * weight);

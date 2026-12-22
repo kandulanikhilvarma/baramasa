@@ -54,6 +54,13 @@ describe("whole sentences", () => {
     expect(understand("kaju free delivery", day).avoid).toEqual([]);
     expect(find("kuch garam peene ko chahiye bina doodh ke", day).hits.every((p) => !p.allergens.some((a) => a.startsWith("Milk")))).toBe(true);
   });
+  it("offers drinks for any word that means a drink", () => {
+    for (const q of ["kuch garam peene ko chahiye bina doodh ke", "a gift for someone who cannot have dairy and wants a hot beverage"]) {
+      const top = find(q, day).hits[0];
+      expect(top.kind, q).toBe("drink");
+      expect(top.allergens.some((a) => a.startsWith("Milk")), q).toBe(false);
+    }
+  });
   it("knows a fast from the word fast, and from Ekadashi", () => {
     expect(find("something for ekadashi", day).hits.every((p) => p.modes.includes("vrat"))).toBe(true);
     expect(understand("ఉపవాసం", day).modes).toEqual(["vrat"]);
