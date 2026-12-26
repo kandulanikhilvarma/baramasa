@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>The film's stage</title>
+<style>
+  @font-face { font-family: Playfair; src: url(../../app/fonts/playfair.woff2); font-weight: 400 900; }
+  @font-face { font-family: Anek; src: url(../../app/fonts/anek.woff2); font-weight: 100 800; }
+  :root { --ink: #26120f; --glaze: #3a1210; --cream: #fbf3ea; --haldi: #f4b70a; --leaf: #0f4d3a; --page: #f2f4ef; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { overflow: hidden; background: var(--glaze); }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: var(--ink); font-family: Anek, sans-serif; }
+  .scene, .fill { position: absolute; inset: 0; overflow: hidden; }
+  .scene { visibility: hidden; }
+  .abs, img { position: absolute; max-width: none; }
+  /* The rendered shadow runs on past the edge of its picture, so it fades out before it gets there. */
+  .jar { mask: linear-gradient(90deg, #0000 1%, #000 20%, #000 97%, #0000), linear-gradient(0deg, #0000 1%, #000 9%); mask-composite: intersect; }
+  .shut { mask: linear-gradient(90deg, #0000 1%, #000 20%, #000 75%, #0000 98%), linear-gradient(0deg, #0000 1%, #000 9%); mask-composite: intersect; }
+  .say { position: absolute; font-family: Playfair, serif; font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; }
+  .say span { display: inline-block; white-space: pre; }
+  .say em { font-style: normal; color: var(--lit, var(--haldi)); }
+  .view { position: absolute; inset: 0 0 200px; overflow: hidden; background: var(--page); }
+  .cam { position: absolute; left: 0; top: 0; width: 1280px; height: 860px; transform-origin: 0 0; }
+  .cam img { left: 0; top: 0; width: 1280px; height: 860px; }
+  .band { position: absolute; inset: 880px 0 0; background: var(--glaze); color: var(--cream); }
+  .note { position: absolute; font-weight: 500; line-height: 1.2; }
+  .pip { position: absolute; width: 44px; height: 44px; border-radius: 50%; }
+  .try { position: absolute; padding: 0.42em 0.8em 0.36em; background: var(--glaze); color: var(--cream); border-radius: 99px; font-weight: 600; line-height: 1.1; }
+</style>
+<div id="stage"></div>
+<script src="stage.js"></script>

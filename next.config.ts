@@ -15,6 +15,7 @@ const config: NextConfig = {
     { source: "/:path*", headers },
     { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     { source: "/jars/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }] },
+    { source: "/film/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }] },
   ],
   redirects: async () => [
     { source: "/en", destination: "/", permanent: true },

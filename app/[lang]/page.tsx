@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContactForm } from "@/components/forms";
+import { Film } from "@/components/film";
 import { Hero } from "@/components/hero";
 import { TasteMap } from "@/components/map";
 import { Season } from "@/components/season";
@@ -36,6 +37,8 @@ export default async function Home({ params }: LangParams) {
   return (
     <>
       <Hero months={hero} now={now} start={lang} action={href(lang, "/shop")} t={{ sub, ask, find, speak, listening, noSpeech, inJar, months: pick, hold }} />
+
+      <Film t={t.film} />
 
       <section className="wrap band">
         <h2>{t.home.batches}</h2>

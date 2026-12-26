@@ -1,6 +1,7 @@
 """Twelve pickle jars, one per month, and eight more (13 to 20) for food cooked all year. Run headless:
 blender -b -P art/jars.py -- --months 1,5 --samples 96 --size 640
 blender -b -P art/jars.py -- --shelf --samples 96
+blender -b -P art/jars.py -- --clip lift --samples 24     the film's jar, frame by frame (lift or shut)
 """
 import argparse, math, random, sys
 from pathlib import Path
@@ -13,6 +14,8 @@ ap.add_argument("--samples", type=int, default=96)
 ap.add_argument("--size", type=int, default=640)
 ap.add_argument("--shelf", action="store_true")
 ap.add_argument("--open-only", action="store_true")
+ap.add_argument("--clip", choices=("lift", "shut"))
+ap.add_argument("--frames", default="")
 a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 OUT = Path(__file__).parent / "out"
 
@@ -300,7 +303,50 @@ def clear():
     for col in (bpy.data.meshes, bpy.data.materials, bpy.data.lights, bpy.data.cameras, bpy.data.textures, bpy.data.curves):
         for d in list(col): col.remove(d)
 
-if a.shelf:
+def ease(x):
+    x = min(1, max(0, x))
+    return x * x * (3 - 2 * x)
+
+CLIPS = {"lift": 45, "shut": 24}
+FALL = 9
+
+def pose(clip, i, lid, food):
+    """Lid height, tilt and the camera for one frame. The two clips meet: lift ends where shut starts."""
+    if clip == "lift":
+        p = ease(i / 40)
+        up, turn = .42 + .86 * p, 0
+        lean = math.radians(5 + 13 * p)
+    else:
+        up = 1.28 + .1 * math.sin(min(1, i / 4) * math.pi) if i < 4 else 1.28 * (1 - ((i - 4) / (FALL - 4)) ** 2)
+        lean = math.radians(18) * min(1, up / 1.28)
+        after = i - FALL
+        if after >= 0:
+            up = .1 * abs(math.sin(after * .75)) * math.exp(-after * .42)
+            lean = math.radians(3) * math.exp(-after * .5) * math.cos(after * 1.3)
+        p, turn = 1, ease((i - FALL) / 14)
+    lid.location = (.1 * up, -.08 * up, 1.86 + up)
+    lid.rotation_euler = (lean * .55, lean, .5 * p)
+    squash = min(1, .5 + up * 3)
+    food.scale.z, food.location.z = squash, 1.5 * (1 - squash)
+    around, high = math.radians(-24 + 24 * p), 2.35 + 1.75 * p - .9 * turn
+    c = scene.camera
+    c.location = (6.4 * math.sin(around), -6.4 * math.cos(around), high)
+    c.rotation_euler = (Vector((0, 0, 1.72)) - c.location).to_track_quat("-Z", "Y").to_euler()
+
+if a.clip:
+    scene.render.use_persistent_data = True
+    stage(4)
+    body = jar(12, False)
+    lid = next(o for o in body.children if o.name.startswith("lid"))
+    food = bpy.data.objects.new("food", None); scene.collection.objects.link(food); food.parent = body
+    filling(12, food)
+    camera((0, -6.4, 4), (0, 0, 1.72), 50)
+    for i in map(int, a.frames.split(",")) if a.frames else range(CLIPS[a.clip]):
+        if (OUT / a.clip / f"{i:04d}.png").exists() and not a.frames:
+            continue
+        pose(a.clip, i, lid, food)
+        render(f"{a.clip}/{i:04d}.png", a.size, round(a.size * 1.25))
+elif a.shelf:
     stage(20)
     for x in (-10, 10):
         light((x - 3, -2.6, 6.4), 480, 4.2, (1, .93, .82), (x, 0, .9))

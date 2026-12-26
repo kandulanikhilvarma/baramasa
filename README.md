@@ -1,4 +1,6 @@
-<p align="center"><img src="app/opengraph-image.jpg" alt="Baramasa: twelve pickle jars, one for each month" width="100%"></p>
+https://github.com/user-attachments/assets/1fa919fa-58b7-4b16-b057-183256b4557b
+
+<p align="center"><a href="https://baramasa-food.vercel.app/#film">Watch the film on the site</a></p>
 
 # Baramasa
 
@@ -51,6 +53,7 @@ Dashed parts are written and off until their keys are added.
 - **The model never writes facts.** It can only turn a message into filters. Prices, dates and allergens are read from the catalogue.
 - **The site cannot harm its own database.** It signs in as a role that owns no table and cannot delete people or payments.
 - **Every picture is modelled.** Twenty jars built in Blender by [one script](art/jars.py). No stock photos and no faces on made-up names.
+- **The film is made by scripts too.** [`art/film`](art/film) reads one script for the voice, the pictures, the captions and the transcript. The screens in it are taken from the running site, and it stops if the site no longer says what the voice says. The voice is synthetic ([Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), Apache 2.0) and the music is worked out from numbers.
 
 More in [docs/architecture.md](docs/architecture.md).
 
@@ -71,6 +74,7 @@ npm run dev
 | `npm run test:db` | Races buyers for jars on your database, then removes its rows |
 | `npm run e2e` | Buys, gifts and chats in Chrome on desktop and phone sizes, and checks 20 pages with axe |
 | `npm run images` | Turns Blender renders into web images |
+| `node art/film/make.mjs` | Draws the film. The top of the file says what to run before it |
 
 ## Folders
 
@@ -94,4 +98,4 @@ docs/         architecture, keys
 
 ## Credits
 
-Designed and built by [Ruruma](https://ruruma.me). Playfair, Anek and Tiro are under the SIL Open Font License. Festival dates are from [Templepedia](https://templepedia.in/hindu-festival-calendar-2027/). Code is under the [MIT licence](LICENSE).
+Designed and built by [Ruruma](https://ruruma.me). Playfair, Anek and Tiro are under the SIL Open Font License. Festival dates are from [Templepedia](https://templepedia.in/hindu-festival-calendar-2027/). Code is under the [Apache License 2.0](LICENSE).

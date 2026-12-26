@@ -25,3 +25,15 @@ test("/en moves to the root", async ({ page }) => {
   await page.goto("/en/shop");
   expect(new URL(page.url()).pathname).toBe("/shop");
 });
+
+test("the film waits for a press, has captions, and its files are there", async ({ page }) => {
+  await page.goto("/");
+  const film = page.locator("#film video");
+  await expect(film).toHaveAttribute("controls", "");
+  await expect(film).toHaveAttribute("preload", "none");
+  await expect(film).not.toHaveAttribute("autoplay");
+  const files = { poster: await film.getAttribute("poster"), film: await film.locator("source").getAttribute("src"), captions: await film.locator("track[kind=captions]").getAttribute("src") };
+  for (const [what, path] of Object.entries(files)) expect((await page.request.head(path!)).status(), what).toBe(200);
+  await page.locator("#film summary").click();
+  await expect(page.locator("#film details")).toContainText("So it says no.");
+});

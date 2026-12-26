@@ -6,6 +6,7 @@ const en = {
   nav: { season: "In season", shop: "Batches", map: "Map", gifts: "Gifts", ask: "Ask", cart: "Cart", menu: "Menu", you: "You", main: "Main", lang: "Language" },
   pin: { set: "Set pincode", to: "To {pin}", label: "Delivery pincode", hint: "Six digits. We use it to work out delivery days.", save: "Save pincode", bad: "That is not an Indian pincode. Check the six digits.", close: "Close" },
   hero: { sub: "Small kitchens across India cook in batches. See what this month tastes like, when the next batch is made and the day it reaches you.", ask: "Describe what you want to eat", find: "Find it", speak: "Say it", listening: "Listening", noSpeech: "Your browser cannot listen. Type it instead.", inJar: "In the {month} jar", see: "See the batch", queue: "Opens {month}. Join the queue", months: "Choose a month", hold: "Ask in" },
+  film: { title: "One minute with Baramasa", sub: "A jar the shop refuses to sell, and what that says about the rest. Turn the sound on.", label: "Film: one minute with Baramasa", read: "Read what the film says", voice: "The voice is made by a computer. The screens are the working preview." },
   card: { cooked: "Cooked {cook}, with you {arrive}", cookedOnly: "Cooked {cook}", left: "{n} of {all} left", few: "Last {n}", full: "Batch full. Next one {cook}", opens: "Opens in {month}", join: "Join the queue", open: "Open batch", drop: "was ₹{old}, lowest in 30 days" },
   home: {
     batches: "Cooking next", batchesSub: "Order before the cooking day. The jar is made after you ask for it.", all: "See every batch",
@@ -36,6 +37,7 @@ const te: Words = {
   nav: { season: "ఈ కాలం", shop: "బ్యాచ్‌లు", map: "మ్యాప్", gifts: "బహుమతులు", ask: "అడగండి", cart: "బుట్ట", menu: "మెనూ", you: "మీరు", main: "ప్రధాన", lang: "భాష" },
   pin: { set: "పిన్‌కోడ్ ఇవ్వండి", to: "{pin} కి", label: "డెలివరీ పిన్‌కోడ్", hint: "ఆరు అంకెలు. ఏ రోజు చేరుతుందో లెక్కించడానికి.", save: "పిన్‌కోడ్ సేవ్ చేయండి", bad: "ఇది భారత పిన్‌కోడ్ కాదు. ఆరు అంకెలు సరిచూడండి.", close: "మూసివేయండి" },
   hero: { sub: "దేశమంతటా చిన్న వంటిళ్లు బ్యాచ్‌లుగా వండుతాయి. ఈ నెల రుచి ఏమిటో, తర్వాతి బ్యాచ్ ఎప్పుడో, మీకు ఏ రోజు చేరుతుందో చూడండి.", ask: "ఏం తినాలనుకుంటున్నారో చెప్పండి", find: "వెతకండి", speak: "చెప్పండి", listening: "వింటున్నాం", noSpeech: "మీ బ్రౌజర్ వినలేదు. టైప్ చేయండి.", inJar: "{month} జాడీలో", see: "బ్యాచ్ చూడండి", queue: "{month}లో మొదలు. వరుసలో చేరండి", months: "నెలను ఎంచుకోండి", hold: "భాష" },
+  film: { title: "ఒక్క నిమిషంలో బారామాస", sub: "దుకాణం అమ్మనని చెప్పే ఒక జాడీ కథ. సౌండ్ పెట్టి చూడండి. ఫిల్మ్ ఇంగ్లీషులో ఉంది.", label: "ఫిల్మ్: ఒక్క నిమిషంలో బారామాస", read: "ఫిల్మ్‌లో మాటలు చదవండి", voice: "ఈ గొంతు కంప్యూటర్ తయారు చేసింది. తెరలు ఈ ప్రివ్యూ సైట్‌వే." },
   card: { cooked: "{cook}న వండి, {arrive}న మీకు", cookedOnly: "{cook}న వండుతారు", left: "{all}లో {n} ఉన్నాయి", few: "చివరి {n}", full: "బ్యాచ్ నిండింది. తర్వాతిది {cook}", opens: "{month}లో మొదలు", join: "వరుసలో చేరండి", open: "బ్యాచ్ తెరిచి ఉంది", drop: "ముందు ₹{old}, 30 రోజుల్లో తక్కువ ధర" },
   home: {
     batches: "తర్వాత వండేవి", batchesSub: "వండే రోజుకు ముందే ఆర్డర్ చేయండి. మీరు అడిగాకే జాడీ తయారవుతుంది.", all: "అన్ని బ్యాచ్‌లు చూడండి",
@@ -63,6 +65,7 @@ const hi: Words = {
   nav: { season: "इस मौसम में", shop: "बैच", map: "नक्शा", gifts: "तोहफ़े", ask: "पूछें", cart: "टोकरी", menu: "मेन्यू", you: "आप", main: "मुख्य", lang: "भाषा" },
   pin: { set: "पिनकोड डालें", to: "{pin} तक", label: "डिलीवरी पिनकोड", hint: "छह अंक। इससे पहुँचने का दिन निकालते हैं।", save: "पिनकोड सेव करें", bad: "यह भारतीय पिनकोड नहीं है। छह अंक जाँचें।", close: "बंद करें" },
   hero: { sub: "देश भर की छोटी रसोइयाँ बैच में पकाती हैं। देखिए इस महीने का स्वाद क्या है, अगला बैच कब बनेगा और आप तक किस दिन पहुँचेगा।", ask: "बताइए क्या खाना है", find: "ढूँढें", speak: "बोलें", listening: "सुन रहे हैं", noSpeech: "आपका ब्राउज़र सुन नहीं सकता। लिखकर बताएँ।", inJar: "{month} के मर्तबान में", see: "बैच देखें", queue: "{month} में खुलेगा। कतार में जुड़ें", months: "महीना चुनें", hold: "भाषा" },
+  film: { title: "एक मिनट में बारामासा", sub: "एक मर्तबान जिसे दुकान बेचने से मना कर देती है। आवाज़ चालू करके देखिए। फ़िल्म अंग्रेज़ी में है।", label: "फ़िल्म: एक मिनट में बारामासा", read: "फ़िल्म के शब्द पढ़ें", voice: "यह आवाज़ कंप्यूटर की बनाई हुई है। स्क्रीन इसी प्रीव्यू साइट की हैं।" },
   card: { cooked: "{cook} को बनेगा, {arrive} को आपके पास", cookedOnly: "{cook} को बनेगा", left: "{all} में से {n} बचे", few: "आख़िरी {n}", full: "बैच भर गया। अगला {cook}", opens: "{month} में खुलेगा", join: "कतार में जुड़ें", open: "बैच खुला है", drop: "पहले ₹{old}, 30 दिन में सबसे कम" },
   home: {
     batches: "अब क्या पक रहा है", batchesSub: "पकने के दिन से पहले ऑर्डर करें। मर्तबान आपके कहने के बाद बनता है।", all: "सारे बैच देखें",
