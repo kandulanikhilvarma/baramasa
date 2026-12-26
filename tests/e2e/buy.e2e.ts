@@ -39,6 +39,27 @@ test("find, book, pay, follow and review", async ({ page }) => {
   for (const path of ["/", "/te", "/p/gajar-halwa"]) expect((await page.request.get(path)).status(), path).toBe(200);
 });
 
+test("a pincode saved before the page has loaded is kept", async ({ page }) => {
+  let release = () => {};
+  const slow = new Promise<void>((go) => { release = go; });
+  await page.route("**/_next/static/**/*.js*", async (route) => { await slow; await route.continue(); });
+  await page.goto("/p/gajar-halwa", { waitUntil: "commit" });
+  const main = page.getByRole("main");
+  await main.getByLabel("Delivery pincode").fill("411001");
+  await main.getByRole("button", { name: "Save pincode" }).click();
+  release();
+  await expect(page.getByText(/of 12 days left/)).toBeVisible({ timeout: 15_000 });
+  expect(new URL(page.url()).search).toBe("");
+});
+test("a wrong pincode stays in the box with the reason", async ({ page }) => {
+  await page.goto("/p/gajar-halwa", { waitUntil: "networkidle" });
+  const main = page.getByRole("main"), box = main.getByLabel("Delivery pincode");
+  await box.fill("99");
+  await main.getByRole("button", { name: "Save pincode" }).click();
+  await expect(box).toHaveAttribute("aria-invalid", "true");
+  await expect(box).toHaveValue("99");
+});
+
 test("food that would arrive too old cannot be added", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("baramasa.v1", JSON.stringify({ pin: "744101", people: [{ id: "me", name: "", pin: "744101", items: [] }] })));
   await page.goto("/p/gajar-halwa");

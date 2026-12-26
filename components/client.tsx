@@ -30,25 +30,26 @@ export function LangLinks({ lang, names, label }: { lang: Lang; names: Record<La
 
 export type PinWords = { set: string; to: string; label: string; hint: string; save: string; bad: string; close: string };
 
+/** An action, not onSubmit: React keeps a press made before the page has loaded and runs it afterwards. */
 export function PinForm({ t, done, autoFocus }: { t: PinWords; done?: () => void; autoFocus?: boolean }) {
   const { pin } = useShop();
-  const [bad, setBad] = useState(false);
+  const [wrong, setWrong] = useState<string>();
+  const bad = wrong !== undefined;
   const id = useId();
   return (
     <form
       noValidate
-      onSubmit={(e) => {
-        e.preventDefault();
-        const value = String(new FormData(e.currentTarget).get("pin")).replace(/\s/g, "");
-        if (!validPin(value)) return setBad(true);
-        setBad(false);
+      action={(data) => {
+        const value = String(data.get("pin")).replace(/\s/g, "");
+        if (!validPin(value)) return setWrong(value);
+        setWrong(undefined);
         setPin(value);
         done?.();
       }}
     >
       <label className="label" htmlFor={id}>{t.label}</label>
       <div className="flex gap-2">
-        <input key={pin} id={id} name="pin" className="field max-w-40 tabular-nums" inputMode="numeric" autoComplete="postal-code" maxLength={7} defaultValue={pin} autoFocus={autoFocus} aria-invalid={bad} aria-describedby={`${id}-hint`} />
+        <input key={pin} id={id} name="pin" className="field max-w-40 tabular-nums" inputMode="numeric" autoComplete="postal-code" maxLength={7} defaultValue={wrong ?? pin} autoFocus={autoFocus} aria-invalid={bad} aria-describedby={`${id}-hint`} />
         <button className="btn btn-dark">{t.save}</button>
       </div>
       <p id={`${id}-hint`} role={bad ? "alert" : undefined} className={`mt-2 text-[0.95rem] ${bad ? "font-semibold text-chilli" : "text-soft"}`}>{bad ? t.bad : t.hint}</p>
